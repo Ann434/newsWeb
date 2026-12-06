@@ -1,0 +1,64 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main id="main">
+  <section class="hero" aria-label="أبرز الأخبار">
+    <% if (featured[0]) { %>
+      <% const lead = featured[0]; %>
+      <article class="hero-lead">
+        <a href="/article/<%= lead.slug %>" class="hero-media">
+          <img src="<%= lead.headLineImage %>" alt="<%= lead.headLineTitle %>" fetchpriority="high" width="1200" height="675" onerror="this.src='/images/placeholder.svg'">
+        </a>
+        <div class="hero-copy">
+          <span class="badge"><%= lead.categoryName %></span>
+          <h1><a href="/article/<%= lead.slug %>"><%= lead.headLineTitle %></a></h1>
+          <p class="hero-meta"><%= lead.siteName %> · <time datetime="<%= lead.createdDateTime.replace(' ', 'T') %>"><%= lead.formattedDate %></time></p>
+        </div>
+      </article>
+    <% } %>
+
+    <div class="hero-side">
+      <% featured.slice(1).forEach(function(item) { %>
+        <article class="hero-side-item">
+          <a href="/article/<%= item.slug %>" class="hero-side-media">
+            <img src="<%= item.headLineImage %>" alt="" loading="lazy" width="320" height="180" onerror="this.src='/images/placeholder.svg'">
+          </a>
+          <div>
+            <span class="badge badge-sm"><%= item.categoryName %></span>
+            <h2><a href="/article/<%= item.slug %>"><%= item.headLineTitle %></a></h2>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section-head">
+      <h2>أحدث الأخبار</h2>
+      <button type="button" class="btn-ghost" id="load-more" data-offset="<%= latest.length + featured.length %>">تحميل المزيد</button>
+    </div>
+    <div class="news-grid" id="news-grid">
+      <% latest.forEach(function(item) { %>
+        <%- include('partials/news-card', { item }) %>
+      <% }) %>
+    </div>
+  </section>
+
+  <% byCategory.forEach(function(block) { %>
+    <% if (block.items.length) { %>
+      <section class="section container category-strip">
+        <div class="section-head">
+          <h2><%= block.name %></h2>
+          <a class="link-more" href="/category/<%= block.slug %>">عرض الكل</a>
+        </div>
+        <div class="news-grid news-grid-4">
+          <% block.items.forEach(function(item) { %>
+            <%- include('partials/news-card', { item }) %>
+          <% }) %>
+        </div>
+      </section>
+    <% } %>
+  <% }) %>
+</main>
+
+<%- include('partials/footer') %>

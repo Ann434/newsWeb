@@ -1,0 +1,15 @@
+<article class="news-card">
+  <a href="/article/<%= item.slug %>" class="news-card-media">
+    <img src="<%= item.headLineImage %>" alt="<%= item.headLineTitle %>" loading="lazy" width="640" height="360" onerror="this.src='/images/placeholder.svg'">
+  </a>
+  <div class="news-card-body">
+    <div class="meta">
+      <a class="badge" href="/category/<%= item.category %>"><%= item.categoryName %></a>
+      <time datetime="<%= item.createdDateTime.replace(' ', 'T') %>"><%= item.formattedDate %></time>
+    </div>
+    <h3 class="news-card-title">
+      <a href="/article/<%= item.slug %>"><%= item.headLineTitle %></a>
+    </h3>
+    <p class="news-card-source"><%= item.siteName %></p>
+  </div>
+</article>

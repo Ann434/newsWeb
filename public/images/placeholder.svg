@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#dbe5e1"/>
+  <path d="M220 210l50-60 40 48 30-36 80 96H220z" fill="#9fb4ad"/>
+  <circle cx="250" cy="140" r="28" fill="#9fb4ad"/>
+  <text x="320" y="320" text-anchor="middle" fill="#5d727a" font-family="Cairo, Tahoma, sans-serif" font-size="22">لا تتوفر صورة</text>
+</svg>

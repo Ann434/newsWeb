@@ -1,0 +1,22 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main id="main" class="container">
+  <header class="page-header">
+    <p class="eyebrow">القسم</p>
+    <h1><%= cat.name %></h1>
+    <p>أحدث الأخبار في قسم <%= cat.name %></p>
+  </header>
+
+  <% if (articles.length) { %>
+    <div class="news-grid">
+      <% articles.forEach(function(item) { %>
+        <%- include('partials/news-card', { item }) %>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <p class="empty-state">لا توجد أخبار في هذا القسم حالياً.</p>
+  <% } %>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,66 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main id="main" class="container article-layout">
+  <article class="article" itemscope itemtype="https://schema.org/NewsArticle">
+    <nav class="breadcrumb" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="/">الرئيسية</a></li>
+        <li><a href="/category/<%= article.category %>"><%= article.categoryName %></a></li>
+        <li aria-current="page">الخبر</li>
+      </ol>
+    </nav>
+
+    <header class="article-header">
+      <a class="badge" href="/category/<%= article.category %>"><%= article.categoryName %></a>
+      <h1 itemprop="headline"><%= article.headLineTitle %></h1>
+      <div class="article-meta">
+        <span itemprop="author" itemscope itemtype="https://schema.org/Organization">
+          المصدر: <strong itemprop="name"><%= article.siteName %></strong>
+        </span>
+        <time itemprop="datePublished" datetime="<%= article.createdDateTime.replace(' ', 'T') %>">
+          <%= article.formattedDate %>
+        </time>
+      </div>
+    </header>
+
+    <figure class="article-figure">
+      <img src="<%= article.headLineImage %>" alt="<%= article.headLineTitle %>" itemprop="image" width="1200" height="675" onerror="this.src='/images/placeholder.svg'">
+    </figure>
+
+    <div class="article-actions">
+      <button type="button" class="btn-share" data-share="copy" data-url="<%= article.canonical %>">نسخ الرابط</button>
+      <a class="btn-share" href="https://twitter.com/intent/tweet?text=<%= encodeURIComponent(article.headLineTitle) %>&url=<%= encodeURIComponent(article.canonical) %>" target="_blank" rel="noopener noreferrer">مشاركة على X</a>
+      <a class="btn-share" href="https://www.facebook.com/sharer/sharer.php?u=<%= encodeURIComponent(article.canonical) %>" target="_blank" rel="noopener noreferrer">فيسبوك</a>
+      <% if (article.articleURL) { %>
+        <a class="btn-share btn-source" href="<%= article.articleURL %>" target="_blank" rel="noopener noreferrer">المصدر الأصلي</a>
+      <% } %>
+    </div>
+
+    <div class="article-body" itemprop="articleBody">
+      <% if (article.hasEmbed) { %>
+        <div class="embed-wrap"><%- article.safeContent %></div>
+      <% } else if (article.plainContent) { %>
+        <p><%= article.plainContent %></p>
+      <% } else { %>
+        <p><%= article.headLineTitle %></p>
+        <% if (article.articleURL) { %>
+          <p><a href="<%= article.articleURL %>" target="_blank" rel="noopener noreferrer">اقرأ التفاصيل من المصدر</a></p>
+        <% } %>
+      <% } %>
+    </div>
+  </article>
+
+  <% if (related.length) { %>
+    <aside class="related" aria-labelledby="related-heading">
+      <h2 id="related-heading">أخبار ذات صلة</h2>
+      <div class="news-grid news-grid-2">
+        <% related.forEach(function(item) { %>
+          <%- include('partials/news-card', { item }) %>
+        <% }) %>
+      </div>
+    </aside>
+  <% } %>
+</main>
+
+<%- include('partials/footer') %>

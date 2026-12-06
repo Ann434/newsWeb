@@ -1,0 +1,19 @@
+{
+  "name": "nabdh-alarab",
+  "version": "1.0.0",
+  "description": "موقع نبض العرب - أخبار عربية مع تحسين محركات البحث",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "morgan": "^1.10.0"
+  }
+}

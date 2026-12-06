@@ -1,0 +1,56 @@
+<a class="skip-link" href="#main">تخطي إلى المحتوى</a>
+
+<header class="site-header" id="top">
+  <div class="header-top">
+    <div class="container header-top-inner">
+      <time class="today-date" id="today-date" datetime=""></time>
+      <p class="tagline"><%= site.tagline %></p>
+    </div>
+  </div>
+
+  <div class="header-main">
+    <div class="container header-main-inner">
+      <a class="brand" href="/" aria-label="<%= site.name %> — الصفحة الرئيسية">
+        <img src="/images/logo.svg" width="44" height="44" alt="" class="brand-mark">
+        <span class="brand-text">
+          <span class="brand-name"><%= site.name %></span>
+          <span class="brand-en"><%= site.nameEn %></span>
+        </span>
+      </a>
+
+      <form class="search-form" action="/search" method="get" role="search">
+        <label class="sr-only" for="q">بحث في الأخبار</label>
+        <input type="search" id="q" name="q" placeholder="ابحث عن خبر..." autocomplete="off" value="<%= typeof q !== 'undefined' ? q : '' %>">
+        <button type="submit" aria-label="بحث">بحث</button>
+      </form>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" id="nav-toggle">
+        <span></span><span></span><span></span>
+        <span class="sr-only">القائمة</span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="main-nav" id="main-nav" aria-label="الأقسام الرئيسية">
+    <div class="container">
+      <ul>
+        <li><a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">الرئيسية</a></li>
+        <% categories.forEach(function(cat) { %>
+          <li>
+            <a href="/category/<%= cat.slug %>" class="<%= currentPath === '/category/' + cat.slug ? 'active' : '' %>">
+              <%= cat.name %>
+            </a>
+          </li>
+        <% }) %>
+        <li><a href="/about" class="<%= currentPath === '/about' ? 'active' : '' %>">من نحن</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="breaking" id="breaking" hidden>
+    <div class="container breaking-inner">
+      <span class="breaking-label">عاجل</span>
+      <div class="breaking-track"><p class="breaking-text" id="breaking-text"></p></div>
+    </div>
+  </div>
+</header>

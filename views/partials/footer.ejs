@@ -1,0 +1,39 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand brand-footer" href="/">
+        <img src="/images/logo.svg" width="40" height="40" alt="">
+        <span class="brand-name"><%= site.name %></span>
+      </a>
+      <p class="footer-about"><%= site.description %></p>
+    </div>
+    <div>
+      <h2>الأقسام</h2>
+      <ul>
+        <% categories.forEach(function(cat) { %>
+          <li><a href="/category/<%= cat.slug %>"><%= cat.name %></a></li>
+        <% }) %>
+      </ul>
+    </div>
+    <div>
+      <h2>روابط</h2>
+      <ul>
+        <li><a href="/">الرئيسية</a></li>
+        <li><a href="/about">من نحن</a></li>
+        <li><a href="/sitemap.xml">خريطة الموقع</a></li>
+        <li><a href="/robots.txt">robots.txt</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© <%= year %> <%= site.name %>. جميع الحقوق محفوظة.</p>
+      <a href="#top" class="back-top" id="back-top">العودة للأعلى</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>

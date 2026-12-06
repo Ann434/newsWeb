@@ -1,0 +1,36 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main id="main" class="container">
+  <header class="page-header">
+    <p class="eyebrow">بحث</p>
+    <h1>
+      <% if (q) { %>
+        نتائج البحث عن «<%= q %>»
+      <% } else { %>
+        ابحث في الأخبار
+      <% } %>
+    </h1>
+    <% if (q) { %>
+      <p>عدد النتائج: <%= results.length %></p>
+    <% } %>
+  </header>
+
+  <form class="search-form search-form-page" action="/search" method="get" role="search">
+    <label class="sr-only" for="search-page-q">كلمة البحث</label>
+    <input type="search" id="search-page-q" name="q" value="<%= q %>" placeholder="اكتب كلمة البحث..." autofocus>
+    <button type="submit">بحث</button>
+  </form>
+
+  <% if (q && !results.length) { %>
+    <p class="empty-state">لم نجد نتائج مطابقة. جرّب كلمات أخرى.</p>
+  <% } %>
+
+  <div class="news-grid">
+    <% results.forEach(function(item) { %>
+      <%- include('partials/news-card', { item }) %>
+    <% }) %>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

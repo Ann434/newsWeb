@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1f2a"/>
+      <stop offset="55%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#c45c26"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="980" cy="120" r="180" fill="rgba(255,255,255,0.06)"/>
+  <circle cx="160" cy="520" r="220" fill="rgba(255,255,255,0.05)"/>
+  <text x="80" y="300" fill="#ffffff" font-family="Cairo, Tahoma, sans-serif" font-size="96" font-weight="800">نبض العرب</text>
+  <text x="80" y="380" fill="#d7e4df" font-family="Cairo, Tahoma, sans-serif" font-size="36">آخر الأخبار العربية من مصادر موثوقة</text>
+</svg>
