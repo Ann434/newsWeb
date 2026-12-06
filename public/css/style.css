@@ -663,11 +663,12 @@ h1, h2, h3, .brand-name {
 
 .embed-wrap {
   position: relative;
-  padding-bottom: 56.25%;
-  height: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 220px;
   overflow: hidden;
   border-radius: 12px;
-  background: #000;
+  background: #111;
 }
 
 .embed-wrap iframe {
@@ -676,6 +677,7 @@ h1, h2, h3, .brand-name {
   width: 100%;
   height: 100%;
   border: 0;
+  display: block;
 }
 
 .related {
